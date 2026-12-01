@@ -8,7 +8,9 @@ use Symfony\Component\HttpClient\HttpOptions;
 
 class RequestOptions extends HttpOptions implements \Stringable
 {
-    public function __construct(private ?string $method = null, private ?string $url = null)
+    public function __construct(
+        private ?string $method = null,
+        private ?string $url = null)
     {
     }
 
@@ -44,6 +46,6 @@ class RequestOptions extends HttpOptions implements \Stringable
             $this->toArray(),
         ]);
 
-        return \sprintf('%s_%s', __CLASS__, md5($serialized));
+        return \sprintf('%s_%s', str_replace('\\', '_', __CLASS__), md5($serialized));
     }
 }

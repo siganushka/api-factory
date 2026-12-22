@@ -42,7 +42,7 @@ class GithubUsers extends AbstractRequest
 {
     protected function configureOptions(OptionsResolver $resolver): void
     {
-        $resolve
+        $resolver
             ->define('username')
             ->required()
             ->allowedTypes('string')
